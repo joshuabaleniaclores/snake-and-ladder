@@ -4,9 +4,10 @@ import { PLAYER_PALETTE } from '../utils/gameLogic';
 
 interface GameSetupProps {
   onStart: (names: string[]) => void;
+  onBack?: () => void;
 }
 
-export default function GameSetup({ onStart }: GameSetupProps) {
+export default function GameSetup({ onStart, onBack }: GameSetupProps) {
   const [playerCount, setPlayerCount] = useState(2);
   const [names, setNames] = useState<string[]>(
     Array.from({ length: 7 }, (_, i) => `Player ${i + 1}`),
@@ -38,6 +39,18 @@ export default function GameSetup({ onStart }: GameSetupProps) {
                    shadow-2xl border border-white/20
                    my-auto"
       >
+        {/* Back button */}
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="absolute top-4 left-4 sm:top-5 sm:left-5
+                       text-white/40 hover:text-white/80 transition-colors text-sm"
+          >
+            ← Back
+          </button>
+        )}
+
         {/* Title */}
         <motion.h1
           initial={{ opacity: 0, y: -8 }}
